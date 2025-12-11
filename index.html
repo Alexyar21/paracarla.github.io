@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@2.5.0/fonts/remixicon.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a0000 0%, #330000 50%, #000000 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(10px);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(220, 20, 60, 0.3);
+            max-width: 450px;
+            width: 100%;
+            border: 2px solid rgba(220, 20, 60, 0.3);
+            position: relative;
+            z-index: 10;
+        }
+
+        .floating-button {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #dc143c;
+            border: none;
+            padding: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 24px;
+            color: white;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .floating-button:hover {
+            background: #ff1744;
+            transform: scale(1.1);
+        }
+
+        .titulo-sesion {
+            color: #dc143c;
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 28px;
+            text-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+        }
+
+        p {
+            color: #ffffff;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        label {
+            color: #ff4757;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        input[type="date"] {
+            padding: 12px;
+            border: 2px solid #dc143c;
+            border-radius: 8px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #ffffff;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+
+        input[type="date"]:focus {
+            outline: none;
+            border-color: #ff1744;
+            box-shadow: 0 0 10px rgba(220, 20, 60, 0.5);
+        }
+
+        button[type="submit"] {
+            background: linear-gradient(135deg, #dc143c 0%, #8b0000 100%);
+            color: white;
+            padding: 14px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(220, 20, 60, 0.4);
+        }
+
+        button[type="submit"]:hover {
+            background: linear-gradient(135deg, #ff1744 0%, #c41e3a 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(220, 20, 60, 0.6);
+        }
+
+        #errorMessage {
+            background: rgba(139, 0, 0, 0.3);
+            border: 2px solid #8b0000;
+            color: #ff6b6b;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* ESTILOS PARA CORAZONES ROJOS Y NEGROS */
+        .heart {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 1;
+            animation: fall linear forwards;
+            opacity: 0.8;
+        }
+
+        @keyframes fall {
+            to {
+                top: 100vh;
+                transform: translateX(50px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .dark-mode {
+            background: linear-gradient(135deg, #000000 0%, #1a0000 50%, #330000 100%);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button id="toggleDarkMode" class="floating-button">
+            <i class="ri-sun-line"></i>
+        </button>
+        <h1 class="titulo-sesion">¡Feliz Cumpleaños Querida Carla 🥰!</h1>
+        <p>Ingresa tu fecha de nacimiento para continuar.</p>
+        <form id="loginForm">
+            <label for="birthdayDate">Vamos ingresa:</label>
+            <input type="date" id="birthdayDate" required><br>
+            <button type="submit">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" color="#ffffff" fill="none">
+                    <path d="M11 3L10.3374 3.23384C7.75867 4.144 6.46928 4.59908 5.73464 5.63742C5 6.67576 5 8.0431 5 10.7778V13.2222C5 15.9569 5 17.3242 5.73464 18.3626C6.46928 19.4009 7.75867 19.856 10.3374 20.7662L11 21" 
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                    <path d="M21 12L11 12M21 12C21 11.2998 19.0057 9.99153 18.5 9.5M21 12C21 12.7002 19.0057 14.0085 18.5 14.5" 
+                          stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg> Ingresar
+            </button>
+        </form>
+        <p id="errorMessage" class="hidden">Fecha incorrecta!<br>
+             Enserio lo olvidaste?😢<br>
+             Vuelve a intentarlo!!.</p>
+    </div>
+
+     <script src="script/script.js"></script>
+</body>
+</html>
